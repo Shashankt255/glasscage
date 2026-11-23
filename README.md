@@ -210,6 +210,13 @@ Details in [`docs/VALIDATION.md`](docs/VALIDATION.md).
 See [`CONTRIBUTING.md`](CONTRIBUTING.md). By submitting a PR you agree to the
 [Contributor License Agreement](CLA.md).
 
+## Related Tools
+
+| Tool | What it does |
+|---|---|
+| [**AD Audit Toolkit**](https://github.com/Shashankt255/ad-audit-toolkit) | Portable Active Directory security assessment — 93 test cases, 15 modules, MITRE ATT&CK mapping, attack path analysis |
+| [**VLAN Audit Toolkit**](https://github.com/Shashankt255/vlan-audit-toolkit) | VLAN segmentation audit — 31 test cases, 8 modules, full port scan, reachability matrix, policy compliance |
+
 ## License
 
 Apache-2.0. See [`LICENSE`](LICENSE).
