@@ -16,6 +16,8 @@ Emits the legacy coverage dict keys (so report/HTML shims keep working) plus a n
 
 from __future__ import annotations
 
+from typing import Any
+
 from .. import taxonomy
 from ..coverage import CANONICAL, KNOWN_GAPS
 from .types import EdgeType, NodeType
@@ -54,10 +56,10 @@ def _category_status(g, tax_node) -> str:
 
 
 def compute(g) -> dict:
-    tax_cov = {}
+    tax_cov: dict[str, dict[str, Any]] = {}
     for ntype, universe in _FAMILIES.items():
         _present = {n.label or n.id.split(":", 1)[1] for n in g.nodes(ntype)}
-        buckets = {"demonstrated": [], "hypothesized": [], "not_assessable": [],
+        buckets: dict[str, list[str]] = {"demonstrated": [], "hypothesized": [], "not_assessable": [],
                    "untested": []}
         for cat in universe:
             node = g.node(f"{ntype.value}:{cat}")

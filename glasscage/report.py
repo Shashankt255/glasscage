@@ -178,7 +178,7 @@ def to_html(target_name: str, recon: ReconResult, findings: list[Finding],
 
     mermaid = (graph_mod.to_mermaid(graph)
                if graph and graph.get("nodes") and len(graph["nodes"]) > 1 else "")
-    graph_summary = graph_mod.summary_line(graph) if mermaid else ""
+    graph_summary = graph_mod.summary_line(graph) if mermaid and graph else ""
 
     # static fragments (so mermaid startOnLoad renders them)
     chains_html = ""
@@ -445,7 +445,7 @@ function tabs(f,idx){
   if(f.references&&f.references.length) panes.push(["References",'<div class="refs">'+f.references.map(function(r){return '<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(r.label)+"</a>";}).join(" \u00b7 ")+"</div>"]);
   var kb=[];
   if(f.cbh_risk_weight) kb.push("<p><b>Real-world prevalence:</b> "+(f.cbh_risk_weight*100).toFixed(0)+"%</p>");
-  if(f.cbh_severity_calibration) kb.push("<p><b>Bounty-calibrated severity:</b> "+esc(f.cbh_severity_calibration.severity||"")+"</p>");
+  if(f.cbh_severity_calibration) kb.push("<p><b>Bounty-calibrated severity:</b> "+esc(String(f.cbh_severity_calibration))+"</p>");
   if(f.cbh_disclosed_examples&&f.cbh_disclosed_examples.length) kb.push("<p><b>Real-world examples:</b></p><ul>"+f.cbh_disclosed_examples.map(function(e){return "<li>"+esc(e.name||"")+" <small>("+esc(e.source||"")+", "+esc(e.vuln_class||"")+")</small></li>";}).join("")+"</ul>");
   if(f.cbh_hunt_hints&&f.cbh_hunt_hints.length) kb.push("<p><b>Recommended investigation:</b></p><ul>"+f.cbh_hunt_hints.map(function(h){return "<li><b>"+esc(h.skill_name||"")+"</b> \u2014 "+esc((h.description||"").slice(0,200))+"</li>";}).join("")+"</ul>");
   if(f.web_attack_chains&&f.web_attack_chains.length) kb.push("<p><b>Attack chains:</b></p><ul>"+f.web_attack_chains.map(function(c){return "<li>"+esc(c.chain||c.name||JSON.stringify(c).slice(0,120))+"</li>";}).join("")+"</ul>");

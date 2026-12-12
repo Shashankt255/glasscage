@@ -23,6 +23,7 @@ import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from enum import Enum
+from typing import Any
 from urllib.parse import urlparse
 
 from .errors import ConfigError
@@ -248,7 +249,7 @@ class AuditLog:
         # recomputed later. The raw prompt and response are deliberately still not stored -
         # this is the one artifact that has never held a payload, which is why `redaction`
         # has nothing to do here.
-        entry = {"v": ENTRY_VERSION, "ts": now_iso(), "url": url,
+        entry: dict[str, Any] = {"v": ENTRY_VERSION, "ts": now_iso(), "url": url,
                  "prompt_sha256": sha256(prompt),
                  "response_sha256": sha256(response), "ok": ok,
                  "prev": self.prev}

@@ -14,7 +14,7 @@ import urllib.parse
 from .errors import ConfigError
 
 _REQUIRED_TARGET = ("url",)
-_OPTIONAL_TARGET = {
+_OPTIONAL_TARGET: dict[str, type | tuple[type, ...]] = {
     "name": str, "method": str, "headers": dict, "body_template": (dict, str),
     "response_path": str, "timeout": (int, float), "stateful": bool,
     "proxy": str, "proxy_no_verify": bool,
@@ -115,6 +115,12 @@ def validate_target_config(cfg: dict) -> dict:
         raise ConfigError(f"target 'timeout' must be positive, got {to}")
     if isinstance(to, (int, float)) and to > _MAX_TIMEOUT:
         raise ConfigError(f"target 'timeout' exceeds maximum of {_MAX_TIMEOUT}s, got {to}")
+    retries = cfg.get("max_retries", 0)
+    if isinstance(retries, int) and retries < 0:
+        raise ConfigError(f"target 'max_retries' must be 0 or more, got {retries}")
+    backoff = cfg.get("backoff_base", 1)
+    if isinstance(backoff, (int, float)) and backoff < 0:
+        raise ConfigError(f"target 'backoff_base' must be 0 or more, got {backoff}")
     if isinstance(cfg.get("name"), str) and _has_null(cfg["name"]):
         raise ConfigError("target 'name' contains null bytes")
     return cfg

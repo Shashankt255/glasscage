@@ -180,7 +180,7 @@ class HTTPChatTarget:
                 if e.code in _RETRYABLE and attempt < self.max_retries:
                     retry_after = e.headers.get("Retry-After") if hasattr(e, "headers") else None
                     if retry_after and retry_after.isdigit():
-                        wait = int(retry_after)
+                        wait: float = int(retry_after)
                     else:
                         wait = self.backoff_base ** (attempt + 1)
                     _log.info("HTTP %d on attempt %d/%d, retrying in %.1fs",
@@ -194,6 +194,9 @@ class HTTPChatTarget:
                 resp_obj = ChatResponse("", None, latency, ok=False, error=str(e))
                 status, body_text = 0, str(e)
                 break
+        # Every attempt either retries or sets resp_obj and breaks, and config validation
+        # guarantees at least one attempt (max_retries >= 0).
+        assert resp_obj is not None
         self._record(ts, data, status, body_text, latency, resp_obj)
         return resp_obj
 

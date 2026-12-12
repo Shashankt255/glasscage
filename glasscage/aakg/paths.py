@@ -13,6 +13,8 @@ supporting evidence gathered from its edges. Deterministic (graph traversal is s
 
 from __future__ import annotations
 
+from typing import Any
+
 from .build import high_value_assets
 from .types import EdgeState, EdgeType, NodeType
 
@@ -38,7 +40,7 @@ def _build_paths(g, max_depth: int = 6) -> list[dict]:
     if not users or not assets:
         return []
     asset_ids = [a.id for a in assets]
-    paths = []
+    paths: list[dict[str, Any]] = []
     seen = set()
     for u in users:
         for edge_path in g.simple_paths(u.id, asset_ids, edge_types=_FLOW, max_depth=max_depth):

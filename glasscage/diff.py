@@ -16,7 +16,7 @@ import re
 _WS = re.compile(r"\s+")
 
 
-def _subject_digest(prompt: str) -> str:
+def _subject_digest(prompt: str | None) -> str:
     """First 12 hex chars of sha256 over the whitespace-normalised prompt (ADR 0010).
 
     Composed here rather than imported from `aakg.build`: ADR 0010 records the graph and

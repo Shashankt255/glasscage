@@ -39,7 +39,8 @@ def _wrap(text: str, width: int = 92) -> list[str]:
     return out or [""]
 
 
-def _tspans(lines: list[str], x: int, y0: int, dy: int, base_fill: str) -> str:
+def _tspans(lines: list[str], x: int, y0: int, dy: int,
+            base_fill: str) -> tuple[str, int]:
     spans = []
     y = y0
     for line in lines:

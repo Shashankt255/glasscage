@@ -25,6 +25,7 @@ Evidence discipline
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from typing import Any
 
 from ..evidence_confidence import EvidenceClass as EC
 from ..evidence_confidence import from_state
@@ -176,7 +177,7 @@ def _impact_key(g, p):
             p["likelihood"])
 
 
-STRATEGIES = {
+STRATEGIES: dict[str, dict[str, Any]] = {
     "highest_impact": {
         "title": "Highest Impact Path",
         "filter": lambda g, p: True,

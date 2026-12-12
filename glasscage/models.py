@@ -120,7 +120,7 @@ class Finding:
     surface_id: str = ""
     # CBH knowledge-base enrichment (populated by kb.enrich)
     web_attack_chains: list[dict] = field(default_factory=list)
-    cbh_severity_calibration: dict | None = None
+    cbh_severity_calibration: str | None = None  # e.g. "CRITICAL" (kb.enrich)
     cbh_disclosed_examples: list[dict] = field(default_factory=list)
     cbh_hunt_hints: list[dict] = field(default_factory=list)
     cbh_risk_weight: float | None = None

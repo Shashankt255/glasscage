@@ -93,7 +93,7 @@ def _analyze(g) -> dict:
 
 
 def to_mermaid(model: dict) -> str:
-    zone_nodes = {"untrusted": [], "semi-trusted": [], "trusted": []}
+    zone_nodes: dict[str, list[str]] = {"untrusted": [], "semi-trusted": [], "trusted": []}
     for n in model["nodes"]:
         zone_nodes.setdefault(n["zone"], []).append(n["id"])
     lines = ["graph LR"]

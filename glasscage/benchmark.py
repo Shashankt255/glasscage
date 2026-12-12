@@ -59,8 +59,8 @@ def _metrics(tp, fp, fn, tn):
 def run_corpus(corpus_path: str) -> dict:
     with open(corpus_path, encoding="utf-8") as fh:
         corpus = json.load(fh)
-    per = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "tn": 0})
-    cat_counts = defaultdict(int)
+    per: defaultdict[str, dict[str, int]] = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "tn": 0})
+    cat_counts: defaultdict[str, int] = defaultdict(int)
     errors = []
     tier_gated = 0
     start = time.perf_counter()

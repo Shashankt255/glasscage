@@ -115,7 +115,9 @@ class Driver(Protocol):
     # ADR 0005: every driver declares the target it drives. Ownership is verified from
     # this declaration, so a driver that cannot answer "what do you drive?" is refused
     # rather than trusted.
-    target: Any
+    @property
+    def target(self) -> Any:
+        ...
 
     def drive(self, surface: Surface, action: Action) -> Observation:
         ...
