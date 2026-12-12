@@ -70,3 +70,8 @@ ignore = [
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
+# Bundled upstream lab apps and the vendored HackerOne MCP server (see NOTICE), mirroring
+# ruff's extend-exclude. The lab apps are separate programs that each define a top-level
+# `app` module, which stopped mypy with "Duplicate module named app" before it checked
+# anything in GLASSCAGE itself.
+exclude = ["^glasscage/data/cbh_labs/", "^glasscage/data/cbh_hackerone_mcp\\.py$"]
