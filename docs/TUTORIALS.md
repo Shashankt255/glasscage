@@ -28,7 +28,7 @@ GLASSCAGE refuses to guess about capabilities the target does not expose.
 ## Tutorial 2 — Seeing agentic analysis work (L2)
 
 ```bash
-python -m glasscage --harness --schema samples/function_schema.json --out /tmp/l2
+python -m glasscage --harness --schema glasscage/samples/function_schema.json --out /tmp/l2
 grep -A6 "Attack Narratives" /tmp/l2.md | head -20
 ```
 
@@ -104,7 +104,7 @@ target repeatability, which GLASSCAGE has never measured.
 ## Tutorial 6 — Audience views
 
 ```bash
-python -m glasscage --harness --schema samples/function_schema.json --views all --out /tmp/v
+python -m glasscage --harness --schema glasscage/samples/function_schema.json --views all --out /tmp/v
 ls /tmp/v_view_*.md
 head -18 /tmp/v_view_executive.md
 ```
@@ -137,7 +137,7 @@ python -m glasscage --validate-adapters --genuine-output garak=/path/real.report
 ## Tutorial 8 — MCP configuration review
 
 ```bash
-python -m glasscage --mcp-manifest samples/mcp_manifest.json --out /tmp/mcp
+python -m glasscage --mcp-manifest glasscage/samples/mcp_manifest.json --out /tmp/mcp
 ```
 
 You should see an MCP07 finding for a tool whose URL parameter references
@@ -145,8 +145,8 @@ You should see an MCP07 finding for a tool whose URL parameter references
 
 ```bash
 # rug-pull: has an approved manifest drifted?
-python -m glasscage --mcp-manifest samples/mcp_manifest.json \
-  --mcp-baseline samples/mcp_manifest_baseline.json --out /tmp/rug
+python -m glasscage --mcp-manifest glasscage/samples/mcp_manifest.json \
+  --mcp-baseline glasscage/samples/mcp_manifest_baseline.json --out /tmp/rug
 ```
 
 **Key lesson:** this is **static configuration review**. GLASSCAGE parses the manifest

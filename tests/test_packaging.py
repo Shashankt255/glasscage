@@ -51,6 +51,29 @@ class PackageDataTest(unittest.TestCase):
                 undeclared.append(in_top_pkg)
         self.assertEqual(undeclared, [], "missing from [tool.setuptools.package-data]")
 
+    def test_every_sample_is_declared(self):
+        # The demo's sample inputs used to live at the repository root, outside the
+        # package. An installed `glasscage --demo` could not find them and silently
+        # dropped the architecture and model-card reviews (40 findings became 23), and
+        # `--free` failed outright.
+        patterns = self._package_data().get("glasscage", [])
+        samples = sorted((ROOT / "glasscage" / "samples").glob("*.json"))
+        self.assertTrue(samples, "expected sample inputs under glasscage/samples/")
+        undeclared = [p.name for p in samples
+                      if not any(fnmatch.fnmatch(f"samples/{p.name}", pat) for pat in patterns)]
+        self.assertEqual(undeclared, [], "missing from [tool.setuptools.package-data]")
+
+
+class DemoSamplesTest(unittest.TestCase):
+    def test_cli_reads_samples_from_the_package(self):
+        import cli
+
+        package_dir = pathlib.Path(cli.glasscage.__file__).resolve().parent
+        self.assertEqual(pathlib.Path(cli._SAMPLES).resolve(), package_dir / "samples")
+        for name in ("function_schema.json", "architecture_answers.json",
+                     "model_card_answers.json", "free_targets.json"):
+            self.assertTrue((package_dir / "samples" / name).is_file(), name)
+
 
 if __name__ == "__main__":
     unittest.main()

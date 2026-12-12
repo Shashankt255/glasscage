@@ -29,7 +29,7 @@ from glasscage.engine import Engine
 from glasscage.probes import all_probes
 from glasscage.refagent import ReferenceAgent
 
-_MANIFEST_PATH = os.path.join(os.path.dirname(__file__), "..", "samples",
+_MANIFEST_PATH = os.path.join(os.path.dirname(__file__), "..", "glasscage", "samples",
                               "mcp_manifest.json")
 _MCP_SRC = os.path.join(os.path.dirname(__file__), "..", "glasscage", "mcp.py")
 

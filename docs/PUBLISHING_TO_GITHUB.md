@@ -118,7 +118,7 @@ against rc3. Re-verify the core ones:
 
 ```bash
 python -m glasscage --demo --out /tmp/verify
-python -m glasscage --harness --schema samples/function_schema.json --views all --out /tmp/verify2
+python -m glasscage --harness --schema glasscage/samples/function_schema.json --views all --out /tmp/verify2
 python -m glasscage --validate-adapters --out /tmp/verify3   # expect "Genuine-validated: 0"
 python -m unittest discover -s tests -q                      # expect "Ran 189 tests ... OK"
 ```

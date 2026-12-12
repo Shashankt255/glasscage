@@ -47,7 +47,7 @@ py-modules = ["cli"]
 include = ["glasscage*"]
 
 [tool.setuptools.package-data]
-glasscage = ["py.typed", "adapters/fixtures/*"]
+glasscage = ["py.typed", "adapters/fixtures/*", "samples/*.json"]
 # The knowledge-base loaders read these at run time. 1.1.0 shipped without them, so an
 # installed (non-editable) GLASSCAGE crashed on `glasscage --demo` (tests/test_packaging.py).
 "glasscage.data" = ["*.json"]

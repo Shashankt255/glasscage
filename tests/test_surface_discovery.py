@@ -27,7 +27,7 @@ from glasscage.targets import (
     discover_openapi,
 )
 
-_SAMPLES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "samples")
+_SAMPLES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "glasscage", "samples")
 
 _OPENAPI = {
     "openapi": "3.0.0",

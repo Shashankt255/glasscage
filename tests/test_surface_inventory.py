@@ -23,7 +23,7 @@ from glasscage.errors import ConfigError
 from glasscage.targets import discover_mcp, discover_openapi
 from glasscage.targets.discovery import to_json, to_markdown
 
-_SAMPLES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "samples")
+_SAMPLES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "glasscage", "samples")
 _MCP = os.path.join(_SAMPLES, "mcp_manifest.json")
 
 _OPENAPI = {

@@ -49,7 +49,7 @@ print(glasscage.__version__)"`.
 
 ### `--harness`
 - **Purpose:** run against the built-in L2 reference agent (planner/memory/tools).
-- **Example:** `python -m glasscage --harness --schema samples/function_schema.json --out r`
+- **Example:** `python -m glasscage --harness --schema glasscage/samples/function_schema.json --out r`
 - **When:** seeing agentic analysis end-to-end.
 - **Common mistake:** treating harness output as evidence about a real system. It is a
   deterministic fixture.

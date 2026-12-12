@@ -105,7 +105,7 @@ class TestEvidence(unittest.TestCase):
 
 class TestMCP(unittest.TestCase):
     def _load(self, name):
-        path = os.path.join(os.path.dirname(__file__), "..", "samples", name)
+        path = os.path.join(os.path.dirname(__file__), "..", "glasscage", "samples", name)
         with open(path) as fh:
             return json.load(fh)
 

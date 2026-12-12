@@ -40,12 +40,12 @@ glasscage/
 │   ├── errors.py             #   exception hierarchy
 │   ├── logging_setup.py      #   structured logging
 │   ├── config.py             #   config validation
-│   └── plugins.py            #   plugin loader (consent-gated)
+│   ├── plugins.py            #   plugin loader (consent-gated)
+│   └── samples/              #   example inputs (target, schema, MCP manifest, arch); used by --demo
 ├── cli.py                    # command-line entry point
 ├── tests/                    # 189 tests (unit, fuzz, property, anti-hallucination)
 │   └── fixtures/             #   adapter fixtures, sample inputs
 ├── tools/                    # maintenance scripts (SBOM, API docs, profiling)
-├── samples/                  # example configs (target, schema, MCP manifest, arch)
 ├── plugins_example/          # a working example plugin
 ├── benchmark/                # detector corpus (Experimental)
 ├── integrations/             # CI / platform integration helpers

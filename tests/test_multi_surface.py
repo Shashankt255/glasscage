@@ -156,7 +156,7 @@ class TestAttribution(unittest.TestCase):
     def test_config_review_findings_are_unattributed(self):
         a = _CountingAgent()
         m = json.load(open(os.path.join(os.path.dirname(os.path.dirname(__file__)),
-                                        "samples", "mcp_manifest.json"), encoding="utf-8"))
+                                        "glasscage", "samples", "mcp_manifest.json"), encoding="utf-8"))
         _, res, _, _ = _run_app((a, "chat-a"), (a, "chat-b"), mcp_manifest=m)
         mcp = [f for f in res["findings"] if f.owasp_id.startswith("MCP")]
         self.assertTrue(mcp)
@@ -237,7 +237,7 @@ class TestReproduction(unittest.TestCase):
     def test_config_review_steps_are_unaffected(self):
         a = _CountingAgent()
         m = json.load(open(os.path.join(os.path.dirname(os.path.dirname(__file__)),
-                                        "samples", "mcp_manifest.json"), encoding="utf-8"))
+                                        "glasscage", "samples", "mcp_manifest.json"), encoding="utf-8"))
         _, res, _, _ = _run_app((a, "a"), (a, "b"), mcp_manifest=m)
         mcp = [f for f in res["findings"] if f.probe_name == "mcp-analyzer"]
         self.assertTrue(all(f.reproduction_steps for f in mcp))
