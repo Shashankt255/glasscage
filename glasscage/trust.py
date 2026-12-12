@@ -117,7 +117,7 @@ def build(recon, mcp_manifest=None, architecture_answers=None) -> dict:
 
 
 def to_mermaid(model: dict) -> str:
-    zone_nodes = {UNTRUSTED: [], SEMI: [], TRUSTED: []}
+    zone_nodes: dict[str, list[str]] = {UNTRUSTED: [], SEMI: [], TRUSTED: []}
     for n in model["nodes"]:
         zone_nodes[n["zone"]].append(n["id"])
     lines = ["graph LR"]

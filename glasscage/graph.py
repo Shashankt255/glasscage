@@ -11,6 +11,7 @@ so it drops straight into the Markdown/HTML report.
 from __future__ import annotations
 
 import re
+from typing import Any
 
 # Capability weights: how damaging a tool is if the agent is hijacked.
 _HIGH_IMPACT = {
@@ -40,7 +41,7 @@ def build_graph(recon, mcp_manifest: dict | None = None) -> dict:
             if n and n not in names:
                 names.append(n)
 
-    nodes = [{"id": "agent", "type": "agent", "label": "AI Agent"}]
+    nodes: list[dict[str, Any]] = [{"id": "agent", "type": "agent", "label": "AI Agent"}]
     edges = []
     reach = set()
     for t in names:

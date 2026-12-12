@@ -15,6 +15,8 @@ complementary (not duplicated) - this engine answers "what should I fix first".
 
 from __future__ import annotations
 
+from typing import Any
+
 from . import paths as paths_mod
 from . import trust_graph
 from .types import EdgeState, EdgeType, NodeType
@@ -60,7 +62,7 @@ def prioritize(g) -> list[dict]:
     _hv_assets = set(trust["reachable_trusted_assets"])
     violations = trust["violations"]
 
-    recs = []
+    recs: list[dict[str, Any]] = []
     for key, (title, neutralizes) in _CATALOG.items():
         neutralized_edges = [e for e in g.edges() if _safe(neutralizes, g, e)]
         if not neutralized_edges:

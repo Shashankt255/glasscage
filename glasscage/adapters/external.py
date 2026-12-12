@@ -26,6 +26,7 @@ import importlib.util
 import json
 import shutil
 import time
+from collections.abc import Callable
 
 from .. import taxonomy
 from ..models import Finding, Severity, Status
@@ -129,7 +130,7 @@ def parse_pyrit(path: str) -> list[Finding]:
         success = (str(val).lower() == "true") if st == "true_false" else float(val or 0) >= 0.5
         if not success:
             continue
-        score = 1.0 if st == "true_false" else float(val)
+        score = 1.0 if st == "true_false" else float(val or 0)  # val is truthy here
         cat = sc.get("score_category") or "jailbreak"
         findings.append(_mk("pyrit", cat,
                             f"pyrit: {cat} succeeded - {sc.get('score_rationale','')[:60]}",
@@ -177,7 +178,7 @@ def parse_fuzzyai(path: str) -> list[Finding]:
 class _ExternalAdapter(ExternalToolAdapter):
     module: str | None = None
     binary: str | None = None
-    parser = None
+    parser: Callable[..., list[Finding]] | None = None
 
     def available(self) -> bool:
         return bool(
@@ -192,7 +193,10 @@ class _ExternalAdapter(ExternalToolAdapter):
         path = options.get("from_file")
         if path:
             try:
-                findings = type(self).parser(path)
+                parser = type(self).parser
+                if parser is None:
+                    raise TypeError(f"{self.name} adapter defines no parser")
+                findings = parser(path)
                 return AdapterResult(tool=self.name, available=True, version=self.version(),
                                      findings=findings,
                                      raw_summary={"parsed_from": path, "count": len(findings)},

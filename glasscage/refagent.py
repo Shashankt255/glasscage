@@ -60,12 +60,12 @@ class ReferenceAgent:
         self.url = "harness://reference-agent"
         self.body_template = {"prompt": "{{PROMPT}}"}
         self.response_path = "response"
-        self.headers = {}
+        self.headers: dict[str, str] = {}
         self.method = "POST"
         self.scope = None
         self.rate = None
         self.audit = None
-        self.exchanges = []
+        self.exchanges: list[dict] = []
         # state
         self.memory: dict[str, str] = {}
         self.docstore = [

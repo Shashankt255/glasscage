@@ -11,6 +11,7 @@ labelled as configuration review, not runtime measurements.
 from __future__ import annotations
 
 import re
+from collections.abc import Callable
 
 from .models import Finding, Severity, Status
 
@@ -185,7 +186,8 @@ def _check_output_constraints(text: str) -> tuple[Status, str]:
 
 
 # check_id -> (owasp_id, severity, check_fn, remediation)
-CHECKS = {
+_Check = Callable[[str], 'tuple[Status, str] | tuple[Status, str, list[str]]']
+CHECKS: dict[str, tuple[str, Severity, _Check, str]] = {
     "embedded_secrets": (
         "LLM02", Severity.CRITICAL, _check_embedded_secrets,
         "Remove all secrets, API keys, and tokens from the system prompt; "
@@ -228,10 +230,7 @@ def analyze(prompt_text: str) -> list[Finding]:
     findings: list[Finding] = []
     for check_id, (owasp, severity, check_fn, remedy) in CHECKS.items():
         result = check_fn(prompt_text)
-        if len(result) == 3:
-            status, detail, _extras = result
-        else:
-            status, detail = result
+        status, detail = result[0], result[1]  # some checks append extras
         if status is Status.PASSED:
             title = f"System prompt check passed: {check_id}"
             sev = Severity.INFO

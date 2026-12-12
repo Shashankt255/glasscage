@@ -24,7 +24,10 @@ import json
 import time
 import urllib.error
 import urllib.request
-from typing import Any
+from typing import TYPE_CHECKING, Any
+
+if TYPE_CHECKING:  # pragma: no cover
+    from ..audit import Scope
 
 from ..audit import sha256
 from ..errors import TargetError
@@ -73,7 +76,7 @@ class RestTarget:
         self.headers: dict[str, str] = headers or {}
         self.timeout = float(timeout)
         self.name = name or self.url
-        self.scope = None          # audit.Scope   - REQUIRED and non-empty (ADR 0012)
+        self.scope: Scope | None = None  # REQUIRED and non-empty (ADR 0012)
         self.rate = None           # audit.RateLimiter
         self.audit = None          # audit.AuditLog
         # ADR 0013: an AuthContext, attached by the caller exactly as the controls above
@@ -122,6 +125,7 @@ class RestDriver:
                 f"RestDriver requires an HttpAction, got {type(action).__name__}")
         t = self._target
         url = self._url_for(action)
+        assert t.scope is not None, "ADR 0012: a REST target always holds a scope"
         t.scope.check(url)               # refuse out-of-scope hosts; non-empty by contract
         if t.rate is not None:
             t.rate.wait()
