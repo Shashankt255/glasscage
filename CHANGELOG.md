@@ -3,6 +3,41 @@
 All notable changes. Versions prior to 1.0.0rc1 were internal stage-build milestones
 during development; the first public release candidate is **1.0.0rc1**.
 
+## [1.1.1] — 2026-12-12 — Installed-package fixes
+
+Patch release. 1.1.0 worked from a checkout but not when installed with pip.
+
+### Fixed
+- **Installed demo crashed.** The 19 knowledge-base files under `glasscage/data/` were
+  not in the wheel, so `glasscage --demo` from any pip install exited with
+  `FileNotFoundError`. (#5)
+- **Demo sample inputs were not packaged.** Once the crash above was fixed, an installed
+  demo still skipped the architecture and model-card reviews without a message (23
+  findings instead of 40), and `--free` could not find its target list. They now ship in
+  `glasscage/samples/`, and a note is printed if one cannot be loaded. (#5)
+- **HTML report: the bounty-calibrated severity was always blank.** The template read
+  `.severity` from a field that holds a plain string. (#6)
+- **A negative `max_retries` crashed the first request** with `UnboundLocalError`.
+  `validate_target_config` now rejects negative `max_retries` and `backoff_base` with
+  `ConfigError`. (#6)
+
+### Changed
+- Sample inputs moved from `samples/` to `glasscage/samples/`. Update scripts that pass,
+  for example, `--schema samples/function_schema.json`. (#5)
+- `Finding.cbh_severity_calibration` is annotated `str | None`, the type of the value it
+  has always held. (#6)
+- New `crypto` extra for `--encrypt-evidence`: `pip install "glasscage[crypto]"`. (#5)
+- NOTICE carries the Claude-BugHunter MIT notice and CC BY 4.0 attribution. (#5)
+
+### Build and release
+- CI installs the built wheel, runs the demo, and fails if it differs from the demo run
+  from the source tree. (#5)
+- `mypy glasscage` checks the package (it previously stopped at a duplicate-module error
+  and checked nothing) and passes. (#6)
+- A version tag publishes to PyPI through Trusted Publishing once the release checks
+  pass, and only if the tag matches the package version. The release checks now install
+  the test dependencies they run. See `docs/RELEASING.md`.
+
 ## [1.1.0] — 2026-11-20 — Knowledge Base Integration
 
 Full Claude-BugHunter extraction (Tier 1–3) and engine wiring.
