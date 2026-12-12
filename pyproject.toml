@@ -28,6 +28,7 @@ dependencies = []  # zero-dependency core (standard library only)
 llm = ["anthropic>=0.30"]          # optional LLM judge / mutation
 yaml = ["pyyaml>=6"]               # optional YAML config
 rich = ["rich>=13"]                # optional pretty CLI output
+crypto = ["cryptography>=42"]      # optional --encrypt-evidence (NOTICE lists it; the extra was missing)
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "build>=1.2"]
 
 [project.urls]
@@ -47,6 +48,9 @@ include = ["glasscage*"]
 
 [tool.setuptools.package-data]
 glasscage = ["py.typed", "adapters/fixtures/*"]
+# The knowledge-base loaders read these at run time. 1.1.0 shipped without them, so an
+# installed (non-editable) GLASSCAGE crashed on `glasscage --demo` (tests/test_packaging.py).
+"glasscage.data" = ["*.json"]
 
 [tool.ruff]
 line-length = 100

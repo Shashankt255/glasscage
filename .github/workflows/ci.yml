@@ -28,6 +28,15 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install build
       - run: python -m build            # blocking: a broken package fails the build
+      - name: Smoke-test the built wheel outside the source tree
+        # The test suite imports from the checkout, so it cannot see files missing from
+        # the wheel. Install what users install and run the README quickstart.
+        run: |
+          python -m venv "$RUNNER_TEMP/wheel-venv"
+          "$RUNNER_TEMP/wheel-venv/bin/pip" install dist/*.whl
+          cd "$RUNNER_TEMP"
+          "$RUNNER_TEMP/wheel-venv/bin/glasscage" --demo --out "$RUNNER_TEMP/smoke/report"
+          test -s "$RUNNER_TEMP/smoke/report.json"
 
   lint-type:
     # Advisory during RC: failures are VISIBLE (this job goes red) but do not block
