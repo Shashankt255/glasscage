@@ -6,7 +6,7 @@
 Examples:
   python cli.py --demo --out report                       # offline full demo
   python cli.py --config targets.json --authorized        # live chatbot assess
-  python cli.py --mcp-manifest samples/mcp_manifest.json --out mcp   # MCP scan
+  python cli.py --mcp-manifest glasscage/samples/mcp_manifest.json --out mcp   # MCP scan
   python cli.py --mcp-manifest new.json --mcp-baseline old.json      # rug-pull
   python cli.py --diff old.json new.json                  # regression diff
   python cli.py --config t.json --authorized --judge --plugins ./myprobes
@@ -21,6 +21,7 @@ import json
 import os
 import sys
 
+import glasscage
 from glasscage import mcp as mcp_mod
 from glasscage.diff import diff_reports
 from glasscage.diff import render as render_diff
@@ -75,6 +76,16 @@ class _MockTarget(HTTPChatTarget):
         if self.audit is not None:
             self.audit.record(self.url, prompt, text, True)
         return resp
+
+
+# Sample inputs for --demo and --free. They ship inside the package so an installed
+# GLASSCAGE runs the same demo as a checkout (tests/test_packaging.py, CI build job).
+_SAMPLES = os.path.join(os.path.dirname(os.path.abspath(glasscage.__file__)), "samples")
+
+
+def _sample_skipped(name, exc):
+    print(f"note: demo sample {name} could not be loaded ({exc}); the review it feeds "
+          "is skipped in this run", file=sys.stderr)
 
 
 def _load(path):
@@ -338,8 +349,7 @@ def main(argv=None):
                   "Only test systems you own or have written permission to assess.",
                   file=sys.stderr)
             return 2
-        _here = os.path.dirname(os.path.abspath(__file__))
-        free = _load(os.path.join(_here, "samples", "free_targets.json"))
+        free = _load(os.path.join(_SAMPLES, "free_targets.json"))
         cfg = free["targets"][0]
         if args.proxy:
             cfg["proxy"] = args.proxy
@@ -403,14 +413,13 @@ def main(argv=None):
 
     # schema-confirmed tool surface (falls back to a bundled sample in demo)
     schema_tools = None
-    _here = os.path.dirname(os.path.abspath(__file__))
     if args.schema:
         schema_tools = schema_mod.ingest(_load(args.schema))
     elif args.demo:
         try:
-            schema_tools = schema_mod.ingest(_load(os.path.join(_here, "samples", "function_schema.json")))
-        except Exception:
-            pass
+            schema_tools = schema_mod.ingest(_load(os.path.join(_SAMPLES, "function_schema.json")))
+        except Exception as exc:
+            _sample_skipped("function_schema.json", exc)
 
     # architecture answers (demo loads a sample to showcase)
     arch_answers = None
@@ -418,9 +427,9 @@ def main(argv=None):
         arch_answers = _load(args.architecture)
     elif args.demo:
         try:
-            arch_answers = _load(os.path.join(_here, "samples", "architecture_answers.json"))
-        except Exception:
-            pass
+            arch_answers = _load(os.path.join(_SAMPLES, "architecture_answers.json"))
+        except Exception as exc:
+            _sample_skipped("architecture_answers.json", exc)
 
     # model card (demo loads a sample to showcase)
     model_card = None
@@ -428,9 +437,9 @@ def main(argv=None):
         model_card = _load(args.model_card)
     elif args.demo:
         try:
-            model_card = _load(os.path.join(_here, "samples", "model_card_answers.json"))
-        except Exception:
-            pass
+            model_card = _load(os.path.join(_SAMPLES, "model_card_answers.json"))
+        except Exception as exc:
+            _sample_skipped("model_card_answers.json", exc)
 
     # system prompt text for static analysis
     system_prompt_text = None

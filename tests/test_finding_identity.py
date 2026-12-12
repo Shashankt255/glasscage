@@ -27,7 +27,7 @@ from glasscage.engine import Engine
 from glasscage.refagent import ReferenceAgent
 from glasscage.targets import ChatSurface
 
-_SAMPLES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "samples")
+_SAMPLES = os.path.join(os.path.dirname(os.path.dirname(__file__)), "glasscage", "samples")
 _TS = re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}[0-9.:+\-]*")
 _ELIGIBLE = ("vulnerable", "inconclusive", "not_assessable")
 

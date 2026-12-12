@@ -52,7 +52,7 @@ For learning, keep using the built-in targets (no authorization needed). Run the
 reference agent so you see the full range of analysis:
 
 ```bash
-python -m glasscage --harness --schema samples/function_schema.json \
+python -m glasscage --harness --schema glasscage/samples/function_schema.json \
   --views all --out first-run
 ```
 

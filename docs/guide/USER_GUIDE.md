@@ -222,8 +222,8 @@ succeed", **not** "the target is not vulnerable".
 | You are | Read |
 |---|---|
 | Running an assessment | [Operator Manual](OPERATOR_MANUAL.md) |
-| Deploying / securing GLASSCAGE | [Administrator Guide](ADMINISTRATOR_GUIDE.md) |
-| Extending it | [Developer Guide](DEVELOPER_GUIDE.md) · [API Reference](API_REFERENCE.md) |
+| Deploying / securing GLASSCAGE | [Administrator Guide](../ADMIN_GUIDE.md) |
+| Extending it | [Developer Guide](../DEVELOPER_GUIDE.md) · [API Reference](API_REFERENCE.md) |
 | Choosing what to test | [Assessment Playbooks](ASSESSMENT_PLAYBOOKS.md) |
 | Reading the output | [Report Interpretation Guide](REPORT_INTERPRETATION.md) |
 | Learning by doing | [Tutorials](TUTORIALS.md) |

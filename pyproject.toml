@@ -28,6 +28,7 @@ dependencies = []  # zero-dependency core (standard library only)
 llm = ["anthropic>=0.30"]          # optional LLM judge / mutation
 yaml = ["pyyaml>=6"]               # optional YAML config
 rich = ["rich>=13"]                # optional pretty CLI output
+crypto = ["cryptography>=42"]      # optional --encrypt-evidence (NOTICE lists it; the extra was missing)
 dev = ["pytest>=8", "ruff>=0.5", "mypy>=1.10", "build>=1.2"]
 
 [project.urls]
@@ -46,7 +47,10 @@ py-modules = ["cli"]
 include = ["glasscage*"]
 
 [tool.setuptools.package-data]
-glasscage = ["py.typed", "adapters/fixtures/*"]
+glasscage = ["py.typed", "adapters/fixtures/*", "samples/*.json"]
+# The knowledge-base loaders read these at run time. 1.1.0 shipped without them, so an
+# installed (non-editable) GLASSCAGE crashed on `glasscage --demo` (tests/test_packaging.py).
+"glasscage.data" = ["*.json"]
 
 [tool.ruff]
 line-length = 100
@@ -66,3 +70,8 @@ ignore = [
 [tool.mypy]
 python_version = "3.10"
 ignore_missing_imports = true
+# Bundled upstream lab apps and the vendored HackerOne MCP server (see NOTICE), mirroring
+# ruff's extend-exclude. The lab apps are separate programs that each define a top-level
+# `app` module, which stopped mypy with "Duplicate module named app" before it checked
+# anything in GLASSCAGE itself.
+exclude = ["^glasscage/data/cbh_labs/", "^glasscage/data/cbh_hackerone_mcp\\.py$"]

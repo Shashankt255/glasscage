@@ -48,7 +48,7 @@ no surface to a driver. It is an inventory, not a test.
   "No surfaces discovered." and writes an empty JSON list rather than an empty table.
 - **Malformed input** raises `ConfigError`, which both `python -m glasscage` and
   `python cli.py` map to exit code 2.
-- Documented in [`docs/COMMAND_REFERENCE.md`](docs/COMMAND_REFERENCE.md), including why
+- Documented in [`docs/COMMAND_REFERENCE.md`](../COMMAND_REFERENCE.md), including why
   this is **not** the same as `--schema`.
 
 ### `--discover` vs `--schema`
@@ -131,10 +131,10 @@ inventory inside an assessment report.
 
 - **None of its own** — deliberate. This PR made no architectural decision; a fourth ADR
   would have been documentation noise.
-- [ADR 0003 — Read-only surface discovery](docs/adr/0003-surface-discovery.md): the
+- [ADR 0003 — Read-only surface discovery](../adr/0003-surface-discovery.md): the
   capability this release exposes, including the `schema.py` boundary and the scope limits
   inherited here.
-- [ADR 0002 — Engine surface wiring](docs/adr/0002-engine-surface-wiring.md): the
+- [ADR 0002 — Engine surface wiring](../adr/0002-engine-surface-wiring.md): the
   attribution guard that makes inventory-only exposure the correct step at this point, and
   the follow-up list that names "CLI exposure".
 
@@ -145,6 +145,6 @@ non-chat drivers, CLI exposure") and the only one of the three that was unblocke
 non-chat driver requires a new `Action` kind, and driving a discovered endpoint requires
 per-surface attribution.
 
-Not a GA blocker. The Priority-0 items in [`docs/ROADMAP.md`](docs/ROADMAP.md) —
+Not a GA blocker. The Priority-0 items in [`docs/ROADMAP.md`](../ROADMAP.md) —
 real-target validation, genuine external-tool ingestion, control verification, release
 signing — are unaffected by this release and remain open.

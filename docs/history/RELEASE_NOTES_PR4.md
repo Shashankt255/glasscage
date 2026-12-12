@@ -20,7 +20,7 @@ observations on a surface. Tagging them would fabricate provenance.
 ## Architecture impact
 
 Minimal and additive. The substantive decision recorded in
-[ADR 0004](docs/adr/0004-attribution-before-binding.md) is one of **sequencing**, not
+[ADR 0004](../adr/0004-attribution-before-binding.md) is one of **sequencing**, not
 structure.
 
 - `Finding` was **extended**, not paralleled: `surface_id` sits beside the existing
@@ -125,13 +125,13 @@ In dependency order, per ADR 0004:
 
 ## Related ADR
 
-- [ADR 0004 — Attribution before binding](docs/adr/0004-attribution-before-binding.md):
+- [ADR 0004 — Attribution before binding](../adr/0004-attribution-before-binding.md):
   the sequencing decision, why binding cannot be built today, the
   `surfaces_of(CHAT)[0]` hazard, the reverse-order risks, and the scope of attribution in
   this release.
-- [ADR 0002 — Engine surface wiring](docs/adr/0002-engine-surface-wiring.md): the
+- [ADR 0002 — Engine surface wiring](../adr/0002-engine-surface-wiring.md): the
   attribution guard this release prepares to generalise.
-- [ADR 0003 — Read-only surface discovery](docs/adr/0003-surface-discovery.md): the
+- [ADR 0003 — Read-only surface discovery](../adr/0003-surface-discovery.md): the
   follow-up ordering this release executes.
 
 ## Related roadmap milestone
@@ -139,6 +139,6 @@ In dependency order, per ADR 0004:
 **Phase 1 — per-surface attribution**, the first of the three remaining items named in
 ADR 0003 ("per-surface attribution, then binding and non-chat drivers").
 
-Not a GA blocker. The Priority-0 items in [`docs/ROADMAP.md`](docs/ROADMAP.md) —
+Not a GA blocker. The Priority-0 items in [`docs/ROADMAP.md`](../ROADMAP.md) —
 real-target validation, genuine external-tool ingestion, control verification, release
 signing — are unaffected and remain open.

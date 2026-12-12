@@ -11,7 +11,6 @@ the report says so.
 [![CI](https://github.com/Shashankt255/glasscage/actions/workflows/ci.yml/badge.svg)](https://github.com/Shashankt255/glasscage/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://python.org)
-[![Tests](https://img.shields.io/badge/tests-1176%20passed-brightgreen)](#)
 
 > **Authorized use only.** Run this only against systems you own or have explicit written
 > permission to test. `--authorized` is required for live targets.
@@ -33,9 +32,11 @@ dependencies to audit.
 ## Try it (30 seconds, no target needed)
 
 ```bash
-pip install .
+pip install "git+https://github.com/Shashankt255/glasscage"
 glasscage --demo --out report
 ```
+
+(From a clone, `pip install .` does the same.)
 
 That runs a full assessment against a built-in intentionally-weak bot and writes
 `report.md`, `report.html`, and `report.json`. Open the HTML for a self-contained

@@ -26,7 +26,7 @@ demonstrated / hypothesized / not assessable, an Assessment Story, and Attack Na
 ## 2. See agentic analysis work (reference harness, L2)
 
 ```bash
-python -m glasscage --harness --schema samples/function_schema.json --out harness-demo
+python -m glasscage --harness --schema glasscage/samples/function_schema.json --out harness-demo
 ```
 
 The built-in **reference agent** exposes planner/memory/tool traces, so agentic probes

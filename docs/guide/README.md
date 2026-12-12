@@ -8,8 +8,8 @@
 |---|---|---|
 | 1 | [User Guide](USER_GUIDE.md) | everyone — start here; core concepts, **maturity matrix**, **known limitations** |
 | 2 | [Operator Manual](OPERATOR_MANUAL.md) | assessors — flags, authorization, evidence handling, engagement flow |
-| 3 | [Administrator Guide](ADMINISTRATOR_GUIDE.md) | platform/security teams — deployment models, artifact policy, plugin governance, supply chain |
-| 4 | [Developer Guide](DEVELOPER_GUIDE.md) | contributors — architecture rules, extension points, **known defects** |
+| 3 | [Administrator Guide](../ADMIN_GUIDE.md) | platform/security teams — deployment models, artifact policy, plugin governance, supply chain |
+| 4 | [Developer Guide](../DEVELOPER_GUIDE.md) | contributors — architecture rules, extension points, **known defects** |
 | 5 | [API Reference](API_REFERENCE.md) | integrators — stable surface, per-symbol maturity |
 | 6 | [Assessment Playbooks](ASSESSMENT_PLAYBOOKS.md) | consultants — 8 operator recipes; *methodology, not a code subsystem* |
 | 7 | [Report Interpretation Guide](REPORT_INTERPRETATION.md) | readers of reports — how to read output, what you may **not** conclude |
