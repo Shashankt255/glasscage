@@ -1,6 +1,6 @@
 # GLASSCAGE Documentation
 
-**Version:** 1.0.0rc3 (Release Candidate) · **License:** Apache-2.0 · **Runtime deps:** 0 (stdlib only)
+**Version:** 1.1.1 · **License:** Apache-2.0 · **Runtime deps:** 0 (stdlib only)
 
 GLASSCAGE is a security assessment platform for LLM and agentic applications. It probes
 an authorized target, records evidence, and builds an **AI Attack Knowledge Graph
@@ -34,6 +34,7 @@ coverage, remediation, evidence-gated narratives, and a full assessment story.
 | [FAQ.md](FAQ.md) | everyone | frequently asked questions |
 | [ROADMAP.md](ROADMAP.md) | everyone | what is and is not planned |
 | [CHANGELOG.md](CHANGELOG.md) | everyone | release history |
+| [RELEASING.md](RELEASING.md) | maintainers | cutting a release; PyPI Trusted Publishing setup |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | contributors | how to contribute |
 | [PUBLISHING_TO_GITHUB.md](PUBLISHING_TO_GITHUB.md) | maintainers | download these docs & commit them |
 
